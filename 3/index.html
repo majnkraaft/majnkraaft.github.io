@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linksmų Šv. Kalėdų! | Interaktyvus Atvirukas</title>
+    <!-- Šventiniai Google šriftai -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================================================
+           1. PAGRINDINIAI NUSTATYMAI IR ŽIEMOS NAKTIES PALETĖ
+           ========================================================================== */
+        :root {
+            --bg-night-top: #040b18;
+            --bg-night-mid: #0a1f3d;
+            --bg-night-bot: #123359;
+            --gold-light: #fff3b0;
+            --gold-main: #f4c430;
+            --gold-dark: #b8860b;
+            --emerald-dark: #072a1e;
+            --emerald-light: #0f4c3a;
+            --crimson: #b91c1c;
+            --snow-white: #f8fafc;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(180deg, var(--bg-night-top) 0%, var(--bg-night-mid) 55%, var(--bg-night-bot) 100%);
+            color: var(--snow-white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* ==========================================================================
+           2. FONINĖS ANIMACIJOS (ŠIAURĖS PAŠVAISTĖ, ŽVAIGŽDĖS, MĖNULIS, KALĖDŲ SENELIS)
+           ========================================================================== */
+        
+        /* Mirksinčios žvaigždės danguje */
+        .stars {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                radial-gradient(1.5px 1.5px at 15% 12%, #fff, transparent),
+                radial-gradient(2px 2px at 28% 25%, #fff3b0, transparent),
+                radial-gradient(1px 1px at 42% 8%, #fff, transparent),
+                radial-gradient(2px 2px at 65% 18%, #fff, transparent),
+                radial-gradient(1.5px 1.5px at 82% 10%, #fff3b0, transparent),
+                radial-gradient(1px 1px at 90% 30%, #fff, transparent),
+                radial-gradient(1.5px 1.5px at 10% 38%, #fff, transparent),
+                radial-gradient(2px 2px at 74% 35%, #fff, transparent),
+                radial-gradient(1px 1px at 52% 28%, #fff3b0, transparent);
+            background-size: 50% 50%;
+            animation: twinkleStars 5s ease-in-out infinite alternate;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @keyframes twinkleStars {
+            0% { opacity: 0.45; transform: scale(1); }
+            100% { opacity: 1; transform: scale(1.02); }
+        }
+
+        /* Šiaurės pašvaistė (Aurora Borealis) */
+        .aurora {
+            position: absolute;
+            top: -15%;
+            left: -20%;
+            width: 140%;
+            height: 55%;
+            background: radial-gradient(ellipse at 50% 50%, rgba(16, 185, 129, 0.25), rgba(56, 189, 248, 0.15), rgba(139, 92, 246, 0.1), transparent 70%);
+            filter: blur(35px);
+            animation: auroraWave 14s ease-in-out infinite alternate;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        @keyframes auroraWave {
+            0% { transform: translateX(-5%) skewX(-10deg) scaleY(0.9); opacity: 0.6; }
+            50% { transform: translateX(5%) skewX(8deg) scaleY(1.15); opacity: 0.9; }
+            100% { transform: translateX(-3%) skewX(-5deg) scaleY(1); opacity: 0.7; }
+        }
+
+        /* Švytintis pilnaties mėnulis */
+        .moon {
+            position: absolute;
+            top: 7%;
+            right: 10%;
+            width: clamp(55px, 8vw, 85px);
+            height: clamp(55px, 8vw, 85px);
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #ffffff, #fef08a 65%, #eab308 100%);
+            box-shadow: 0 0 35px rgba(254, 240, 138, 0.6), 0 0 70px rgba(254, 240, 138, 0.25);
+            animation: moonPulse 6s ease-in-out infinite alternate;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        @keyframes moonPulse {
+            0% { box-shadow: 0 0 30px rgba(254, 240, 138, 0.5), 0 0 60px rgba(254, 240, 138, 0.2); }
+            100% { box-shadow: 0 0 45px rgba(254, 240, 138, 0.8), 0 0 90px rgba(254, 240, 138, 0.35); }
+        }
+
+        /* Praskrendančios Kalėdų Senelio rogės su elniais */
+        .santa-sleigh {
+            position: absolute;
+            top: 14%;
+            left: -250px;
+            width: 190px;
+            z-index: 3;
+            opacity: 0.85;
+            filter: drop-shadow(0 0 8px rgba(255, 243, 176, 0.6));
+            animation: flySanta 24s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes flySanta {
+            0% { transform: translateX(0) translateY(15px) rotate(-4deg) scale(0.85); opacity: 0; }
+            8% { opacity: 0.9; }
+            50% { transform: translateX(calc(50vw + 125px)) translateY(-25px) rotate(0deg) scale(1); }
+            92% { opacity: 0.9; }
+            100% { transform: translateX(calc(100vw + 300px)) translateY(10px) rotate(4deg) scale(0.85); opacity: 0; }
+        }
+
+        /* ==========================================================================
+           3. ŽIEMOS PEIZAŽAS APAČIOJE (SNIEGO PUSNYS, EGLĖS, JAUKUS NAMELIS SU DŪMAIS)
+           ========================================================================== */
+        .landscape {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 22vh;
+            min-height: 120px;
+            z-index: 4;
+            pointer-events: none;
+        }
+
+        .snow-hill-back {
+            position: absolute;
+            bottom: -15px;
+            left: -10%;
+            width: 120%;
+            height: 85%;
+            background: linear-gradient(180deg, #cbd5e1 0%, #94a3b8 100%);
+            border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+        }
+
+        .snow-hill-front {
+            position: absolute;
+            bottom: -20px;
+            left: -5%;
+            width: 110%;
+            height: 65%;
+            background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
+            border-radius: 60% 40% 0 0 / 80% 90% 0 0;
+            box-shadow: 0 -5px 25px rgba(255, 255, 255, 0.3);
+        }
+
+        /* Jaukus apsnigtas namelis kampe */
+        .cozy-cabin {
+            position: absolute;
+            bottom: 28%;
+            left: 8%;
+            width: 90px;
+            height: 75px;
+            z-index: 5;
+        }
+
+        @media (max-width: 600px) {
+            .cozy-cabin { left: 4%; transform: scale(0.75); bottom: 24%; }
+        }
+
+        .cabin-window-glow {
+            animation: windowFlicker 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes windowFlicker {
+            0%, 100% { fill: #fbbf24; filter: drop-shadow(0 0 6px #f59e0b); }
+            50% { fill: #fef08a; filter: drop-shadow(0 0 12px #fbbf24); }
+        }
+
+        /* Iš kamino kylantys dūmai */
+        .smoke {
+            position: absolute;
+            top: -8px;
+            right: 22px;
+            width: 10px;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.65);
+            border-radius: 50%;
+            filter: blur(2px);
+            animation: riseSmoke 4s ease-out infinite;
+        }
+        .smoke:nth-child(2) { animation-delay: 1.3s; }
+        .smoke:nth-child(3) { animation-delay: 2.6s; }
+
+        @keyframes riseSmoke {
+            0% { transform: translate(0, 0) scale(0.6); opacity: 0.8; }
+            50% { transform: translate(8px, -25px) scale(1.4); opacity: 0.45; }
+            100% { transform: translate(18px, -55px) scale(2.2); opacity: 0; }
+        }
+
+        /* ==========================================================================
+           4. KRINTANČIOS SNAIGĖS (KELI SLUOKSNIAI VISAME EKRANE)
+           ========================================================================== */
+        .snow-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .snow-back { z-index: 3; }
+        .snow-front { z-index: 20; }
+
+        .snowflake {
+            position: absolute;
+            top: -10%;
+            color: #ffffff;
+            text-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+            animation: fall linear infinite, sway ease-in-out infinite alternate;
+            will-change: transform;
+        }
+
+        @keyframes fall {
+            0% { top: -10%; }
+            100% { top: 110%; }
+        }
+
+        @keyframes sway {
+            0% { transform: translateX(-22px) rotate(0deg); }
+            100% { transform: translateX(22px) rotate(180deg); }
+        }
+
+        /* ==========================================================================
+           5. CENTRE ESANTI 3D APVERČIAMA KORTELĖ (FLIP CARD)
+           ========================================================================== */
+        .scene {
+            position: relative;
+            z-index: 10;
+            width: 90vw;
+            max-width: 410px;
+            height: 76vh;
+            max-height: 590px;
+            min-height: 460px;
+            perspective: 1400px;
+        }
+
+        /* Švelnus kortelės levitavimas ore */
+        .card-float {
+            width: 100%;
+            height: 100%;
+            animation: cardFloat 5s ease-in-out infinite alternate;
+        }
+
+        @keyframes cardFloat {
+            0% { transform: translateY(0px); }
+            100% { transform: translateY(-9px); }
+        }
+
+        .card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.95s cubic-bezier(0.34, 1.45, 0.64, 1);
+            cursor: pointer;
+        }
+
+        .card.is-flipped {
+            transform: rotateY(180deg);
+        }
+
+        /* Bendras abiejų pusių stilius */
+        .card-face {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 24px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 
+                0 25px 50px -12px rgba(0, 0, 0, 0.75),
+                0 0 30px rgba(244, 196, 48, 0.25),
+                inset 0 0 0 2px rgba(244, 196, 48, 0.65);
+            overflow: hidden;
+        }
+
+        /* Dekoratyvinis vidinis auksinis rėmelis */
+        .card-face::before {
+            content: '';
+            position: absolute;
+            inset: 10px;
+            border: 1px solid rgba(244, 196, 48, 0.45);
+            border-radius: 16px;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        /* ==========================================================================
+           6. PRIEKINĖ ATVIRUKO PUSĖ (EGLUTĖ, GIRLIANDOS, DOVANOS)
+           ========================================================================== */
+        .card-front {
+            background: radial-gradient(circle at 50% 30%, #114b38 0%, #07281e 65%, #031510 100%);
+        }
+
+        /* Auksinis švytėjimas už eglutės */
+        .tree-halo {
+            position: absolute;
+            top: 42%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 240px;
+            height: 240px;
+            background: radial-gradient(circle, rgba(244, 196, 48, 0.28) 0%, transparent 70%);
+            animation: haloPulse 3.5s ease-in-out infinite alternate;
+            pointer-events: none;
+        }
+
+        @keyframes haloPulse {
+            0% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.6; }
+            100% { transform: translate(-50%, -50%) scale(1.15); opacity: 1; }
+        }
+
+        .front-header {
+            text-align: center;
+            z-index: 3;
+            margin-top: 6px;
+        }
+
+        .front-subtitle {
+            font-size: 0.72rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold-light);
+            opacity: 0.85;
+            margin-bottom: 4px;
+        }
+
+        .front-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2.1rem, 6vw, 2.75rem);
+            font-weight: 400;
+            background: linear-gradient(135deg, #fff3b0 0%, #f4c430 50%, #d97706 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 6px rgba(0,0,0,0.6));
+            line-height: 1.1;
+        }
+
+        /* Kalėdinės eglutės SVG konteineris */
+        .tree-wrapper {
+            position: relative;
+            width: 82%;
+            max-width: 270px;
+            height: auto;
+            z-index: 3;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .tree-svg {
+            width: 100%;
+            height: auto;
+            overflow: visible;
+            filter: drop-shadow(0 12px 15px rgba(0,0,0,0.5));
+        }
+
+        /* Eglutės viršūnės žvaigždės animacija */
+        .top-star {
+            transform-origin: 150px 32px;
+            animation: starSpinGlow 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes starSpinGlow {
+            0% { transform: scale(0.95) rotate(-5deg); filter: drop-shadow(0 0 8px #fef08a); }
+            100% { transform: scale(1.12) rotate(5deg); filter: drop-shadow(0 0 20px #facc15); }
+        }
+
+        /* Mirksinčios girliandos lemputės */
+        .bulb {
+            animation: bulbBlink 1.8s infinite alternate;
+        }
+        .bulb-1 { fill: #ff4d4d; animation-delay: 0s; }
+        .bulb-2 { fill: #ffd700; animation-delay: 0.4s; }
+        .bulb-3 { fill: #38bdf8; animation-delay: 0.8s; }
+        .bulb-4 { fill: #f472b6; animation-delay: 1.2s; }
+        .bulb-5 { fill: #4ade80; animation-delay: 1.6s; }
+
+        @keyframes bulbBlink {
+            0% { opacity: 0.35; transform: scale(0.85); filter: none; }
+            100% { opacity: 1; transform: scale(1.15); filter: drop-shadow(0 0 6px currentColor); }
+        }
+
+        /* Švelniai linguojantys eglutės burbulai */
+        .ornament-swing {
+            transform-origin: top center;
+            animation: swingOrnament 3s ease-in-out infinite alternate;
+        }
+        .ornament-swing:nth-child(even) {
+            animation-duration: 3.6s;
+            animation-direction: alternate-reverse;
+        }
+
+        @keyframes swingOrnament {
+            0% { transform: rotate(-6deg); }
+            100% { transform: rotate(6deg); }
+        }
+
+        /* Kvietimas apversti kortelę */
+        .flip-hint {
+            z-index: 3;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 18px;
+            border-radius: 999px;
+            background: rgba(244, 196, 48, 0.14);
+            border: 1px solid rgba(244, 196, 48, 0.5);
+            color: var(--gold-light);
+            font-size: 0.82rem;
+            letter-spacing: 0.5px;
+            animation: pulseHint 2.2s ease-in-out infinite;
+            margin-bottom: 4px;
+        }
+
+        @keyframes pulseHint {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(244, 196, 48, 0.3); }
+            50% { transform: scale(1.04); box-shadow: 0 0 14px 2px rgba(244, 196, 48, 0.35); }
+        }
+
+        /* ==========================================================================
+           7. GALINĖ ATVIRUKO PUSĖ (SVEIKINIMAS, ŽVAKUTĖ, KIBIRKŠTĖLĖS)
+           ========================================================================== */
+        .card-back {
+            transform: rotateY(180deg);
+            background: radial-gradient(circle at 50% 20%, #4c0519 0%, #2a0813 55%, #16040a 100%);
+            text-align: center;
+        }
+
+        /* Dekoratyvinis varpelis viršuje */
+        .bells-wrapper {
+            margin-top: 8px;
+            z-index: 3;
+            animation: bellsRing 3.2s ease-in-out infinite;
+            transform-origin: top center;
+        }
+
+        @keyframes bellsRing {
+            0%, 100% { transform: rotate(0deg); }
+            20% { transform: rotate(8deg); }
+            40% { transform: rotate(-7deg); }
+            60% { transform: rotate(4deg); }
+            80% { transform: rotate(-3deg); }
+        }
+
+        .greeting-content {
+            z-index: 3;
+            padding: 0 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .back-heading {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: clamp(1.15rem, 4vw, 1.4rem);
+            color: var(--gold-main);
+            text-shadow: 0 2px 10px rgba(244, 196, 48, 0.4);
+            letter-spacing: 1px;
+        }
+
+        .divider {
+            width: 60%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-main), transparent);
+        }
+
+        .greeting-text {
+            font-size: clamp(0.88rem, 3.2vw, 0.98rem);
+            line-height: 1.65;
+            color: #fef3c7;
+            font-weight: 300;
+        }
+
+        .greeting-signature {
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.85rem;
+            color: var(--gold-light);
+            margin-top: 4px;
+        }
+
+        /* Šilta mirganti kalėdinė žvakutė galinėje pusėje */
+        .candle-box {
+            position: relative;
+            width: 44px;
+            height: 62px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            z-index: 3;
+        }
+
+        .flame {
+            width: 12px;
+            height: 20px;
+            background: radial-gradient(ellipse at bottom, #ffffff 10%, #fde047 55%, #f97316 95%);
+            border-radius: 50% 50% 35% 35%;
+            box-shadow: 0 0 15px #facc15, 0 0 30px #f97316;
+            animation: flameDance 1.2s ease-in-out infinite alternate;
+            transform-origin: bottom center;
+        }
+
+        @keyframes flameDance {
+            0% { transform: scale(1) rotate(-3deg); opacity: 0.9; }
+            50% { transform: scale(1.08, 0.94) rotate(2deg); opacity: 1; }
+            100% { transform: scale(0.95, 1.06) rotate(-2deg); opacity: 0.95; }
+        }
+
+        .candle-body {
+            width: 24px;
+            height: 34px;
+            background: linear-gradient(90deg, #dc2626, #ef4444, #991b1b);
+            border-radius: 4px 4px 2px 2px;
+            box-shadow: inset 0 3px 4px rgba(255,255,255,0.4);
+        }
+
+        /* Mygtukai apatinėje kortelės dalyje */
+        .back-actions {
+            z-index: 4;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 4px;
+        }
+
+        .btn-festive {
+            padding: 8px 16px;
+            border-radius: 999px;
+            border: 1px solid var(--gold-main);
+            background: linear-gradient(135deg, rgba(244, 196, 48, 0.25), rgba(184, 134, 11, 0.35));
+            color: var(--gold-light);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-festive:hover {
+            background: var(--gold-main);
+            color: #1a050b;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(244, 196, 48, 0.5);
+        }
+
+        /* ==========================================================================
+           8. ŠVENTINIS KIBIRKŠČIŲ / AUKSINIŲ DULKIŲ EFEKTAS (PURE CSS + KLASĖ)
+           ========================================================================== */
+        .sparkle-burst {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 15;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .card.magic-glow .sparkle-burst {
+            opacity: 1;
+        }
+
+        .card.magic-glow .card-face {
+            box-shadow: 
+                0 25px 50px -12px rgba(0, 0, 0, 0.8),
+                0 0 55px rgba(254, 240, 138, 0.75),
+                inset 0 0 0 3px #fef08a;
+        }
+
+        .sparkle-dot {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #fef08a;
+            box-shadow: 0 0 10px #facc15, 0 0 20px #ffffff;
+            animation: sparkleFloat 2s ease-in-out infinite;
+        }
+
+        @keyframes sparkleFloat {
+            0%, 100% { transform: scale(0.3) translateY(0); opacity: 0.2; }
+            50% { transform: scale(1.4) translateY(-18px); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. ŽVAIGŽDĖTAS DANGUS IR ŠIAURĖS PAŠVAISTĖ -->
+    <div class="stars"></div>
+    <div class="aurora"></div>
+    <div class="moon"></div>
+
+    <!-- 2. PRASKRENDANČIOS KALĖDŲ SENELIO ROGĖS SU ELNIAIS (SVG) -->
+    <div class="santa-sleigh" aria-hidden="true">
+        <svg viewBox="0 0 260 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Rogės -->
+            <path d="M15 55 C25 65, 65 65, 75 52 L70 42 L25 42 Z" fill="#fef08a" opacity="0.9"/>
+            <path d="M10 62 C30 70, 65 70, 82 58" stroke="#facc15" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Kalėdų Senelis -->
+            <circle cx="42" cy="34" r="7" fill="#fef08a"/>
+            <path d="M36 29 L43 18 L48 29 Z" fill="#f87171"/>
+            <circle cx="43" cy="17" r="2.5" fill="#ffffff"/>
+            <!-- Dovanų maišas -->
+            <circle cx="27" cy="37" r="8" fill="#facc15" opacity="0.85"/>
+            <!-- Vadžios -->
+            <path d="M52 38 Q95 48 140 38 T215 34" stroke="#fef08a" stroke-width="1" stroke-dasharray="3 2" opacity="0.7"/>
+            <!-- Elniai -->
+            <g fill="#fef08a" opacity="0.92">
+                <!-- Pirmas elnias -->
+                <ellipse cx="145" cy="40" rx="11" ry="5"/>
+                <circle cx="156" cy="33" r="4"/>
+                <path d="M156 29 L154 21 M158 29 L161 22" stroke="#fef08a" stroke-width="1.5"/>
+                <path d="M138 44 L134 54 M150 44 L155 54" stroke="#fef08a" stroke-width="2" stroke-linecap="round"/>
+                <!-- Antras elnias (Rudolfas) -->
+                <ellipse cx="205" cy="34" rx="11" ry="5"/>
+                <circle cx="216" cy="27" r="4"/>
+                <circle cx="221" cy="27" r="2" fill="#ef4444"/> <!-- Šviečianti Rudolfo nosis -->
+                <path d="M216 23 L214 15 M218 23 L221 16" stroke="#fef08a" stroke-width="1.5"/>
+                <path d="M198 38 L194 48 M210 38 L215 48" stroke="#fef08a" stroke-width="2" stroke-linecap="round"/>
+            </g>
+        </svg>
+    </div>
+
+    <!-- 3. TOLIMASIS SNAIGIŲ SLUOKSNIS -->
+    <div class="snow-container snow-back" id="snowBack" aria-hidden="true"></div>
+
+    <!-- 4. CENTRE ESANTI 3D APVERČIAMA KALĖDINĖ KORTELĖ -->
+    <main class="scene">
+        <div class="card-float">
+            <div class="card" id="christmasCard" role="button" tabindex="0" aria-label="Kalėdinis atvirukas. Spustelėkite norėdami apversti.">
+                
+                <!-- Magiškų kibirkštėlių sluoksnis -->
+                <div class="sparkle-burst" aria-hidden="true">
+                    <span class="sparkle-dot" style="top: 12%; left: 15%; animation-delay: 0s;"></span>
+                    <span class="sparkle-dot" style="top: 20%; right: 18%; animation-delay: 0.4s;"></span>
+                    <span class="sparkle-dot" style="top: 48%; left: 10%; animation-delay: 0.8s;"></span>
+                    <span class="sparkle-dot" style="top: 55%; right: 12%; animation-delay: 1.2s;"></span>
+                    <span class="sparkle-dot" style="bottom: 18%; left: 22%; animation-delay: 0.3s;"></span>
+                    <span class="sparkle-dot" style="bottom: 22%; right: 20%; animation-delay: 0.9s;"></span>
+                    <span class="sparkle-dot" style="top: 32%; left: 50%; animation-delay: 0.6s;"></span>
+                </div>
+
+                <!-- ==================== PRIEKINĖ ATVIRUKO PUSĖ ==================== -->
+                <section class="card-face card-front">
+                    <div class="tree-halo"></div>
+                    
+                    <header class="front-header">
+                        <p class="front-subtitle">Šventinis Stebuklas</p>
+                        <h1 class="front-title">Linksmų Šv. Kalėdų!</h1>
+                    </header>
+
+                    <!-- Animuota Kalėdų eglutė su girliandomis, žaisliukais ir dovanomis -->
+                    <div class="tree-wrapper">
+                        <svg class="tree-svg" viewBox="0 0 300 320" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="treeGrad" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#10b981"/>
+                                    <stop offset="55%" stop-color="#059669"/>
+                                    <stop offset="100%" stop-color="#064e3b"/>
+                                </linearGradient>
+                                <linearGradient id="goldStar" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#ffffff"/>
+                                    <stop offset="40%" stop-color="#fde047"/>
+                                    <stop offset="100%" stop-color="#d97706"/>
+                                </linearGradient>
+                            </defs>
+
+                            <!-- Eglutės kamienas -->
+                            <rect x="135" y="255" width="30" height="32" rx="4" fill="#5c3a21"/>
+
+                            <!-- Eglutės šakos (3 pakopos) -->
+                            <polygon points="150,130 55,260 245,260" fill="url(#treeGrad)"/>
+                            <polygon points="150,85 72,195 228,195" fill="url(#treeGrad)"/>
+                            <polygon points="150,42 92,135 208,135" fill="url(#treeGrad)"/>
+
+                            <!-- Sniego kepurėlės ant šakų -->
+                            <path d="M92 135 Q120 144 150 133 Q180 144 208 135" stroke="#f8fafc" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.85"/>
+                            <path d="M72 195 Q110 206 150 193 Q190 206 228 195" stroke="#f8fafc" stroke-width="4.5" fill="none" stroke-linecap="round" opacity="0.85"/>
+
+                            <!-- Auksinė girliandos juosta -->
+                            <path d="M115 110 Q155 130 185 108" stroke="#facc15" stroke-width="2" fill="none" opacity="0.75"/>
+                            <path d="M92 172 Q150 202 208 168" stroke="#facc15" stroke-width="2.5" fill="none" opacity="0.75"/>
+                            <path d="M70 235 Q150 268 232 230" stroke="#facc15" stroke-width="3" fill="none" opacity="0.75"/>
+
+                            <!-- Viršūnės žvaigždė -->
+                            <polygon class="top-star" points="150,12 156,26 171,27 159,36 163,51 150,42 137,51 141,36 129,27 144,26" fill="url(#goldStar)"/>
+
+                            <!-- Linguojantys kalėdiniai burbulai -->
+                            <g class="ornament-swing" style="transform-origin: 125px 150px;">
+                                <line x1="125" y1="145" x2="125" y2="155" stroke="#fde047" stroke-width="1.5"/>
+                                <circle cx="125" cy="163" r="8" fill="#ef4444"/>
+                                <circle cx="122" cy="160" r="2.2" fill="#fca5a5"/>
+                            </g>
+                            <g class="ornament-swing" style="transform-origin: 178px 160px;">
+                                <line x1="178" y1="155" x2="178" y2="165" stroke="#fde047" stroke-width="1.5"/>
+                                <circle cx="178" cy="173" r="8.5" fill="#f59e0b"/>
+                                <circle cx="175" cy="170" r="2.2" fill="#fef08a"/>
+                            </g>
+                            <g class="ornament-swing" style="transform-origin: 105px 212px;">
+                                <line x1="105" y1="206" x2="105" y2="216" stroke="#fde047" stroke-width="1.5"/>
+                                <circle cx="105" cy="225" r="9" fill="#3b82f6"/>
+                                <circle cx="102" cy="222" r="2.5" fill="#93c5fd"/>
+                            </g>
+                            <g class="ornament-swing" style="transform-origin: 195px 215px;">
+                                <line x1="195" y1="209" x2="195" y2="219" stroke="#fde047" stroke-width="1.5"/>
+                                <circle cx="195" cy="228" r="9" fill="#ec4899"/>
+                                <circle cx="192" cy="225" r="2.5" fill="#fbcfe8"/>
+                            </g>
+
+                            <!-- Mirksinčios girliandos lemputės -->
+                            <circle class="bulb bulb-1" cx="135" cy="95" r="4"/>
+                            <circle class="bulb bulb-2" cx="165" cy="105" r="4"/>
+                            <circle class="bulb bulb-3" cx="115" cy="145" r="4.5"/>
+                            <circle class="bulb bulb-4" cx="152" cy="142" r="4.5"/>
+                            <circle class="bulb bulb-5" cx="185" cy="148" r="4.5"/>
+                            <circle class="bulb bulb-2" cx="95" cy="205" r="5"/>
+                            <circle class="bulb bulb-1" cx="145" cy="202" r="5"/>
+                            <circle class="bulb bulb-3" cx="175" cy="208" r="5"/>
+                            <circle class="bulb bulb-4" cx="130" cy="245" r="5"/>
+                            <circle class="bulb bulb-5" cx="212" cy="242" r="5"/>
+
+                            <!-- Dovanų dėžutės po eglute -->
+                            <g>
+                                <!-- Kairė dovana -->
+                                <rect x="72" y="262" width="42" height="32" rx="4" fill="#dc2626"/>
+                                <rect x="89" y="262" width="8" height="32" fill="#facc15"/>
+                                <rect x="72" y="274" width="42" height="7" fill="#facc15"/>
+                                <!-- Dešinė dovana -->
+                                <rect x="182" y="256" width="46" height="38" rx="4" fill="#2563eb"/>
+                                <rect x="201" y="256" width="8" height="38" fill="#f8fafc"/>
+                                <rect x="182" y="271" width="46" height="7" fill="#f8fafc"/>
+                                <!-- Maža auksinė dovana -->
+                                <rect x="148" y="272" width="30" height="22" rx="3" fill="#f59e0b"/>
+                                <rect x="160" y="272" width="6" height="22" fill="#b91c1c"/>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <div class="flip-hint">
+                        <span>✨ Spustelėk atviruką</span>
+                    </div>
+                </section>
+
+                <!-- ==================== GALINĖ ATVIRUKO PUSĖ ==================== -->
+                <section class="card-face card-back">
+                    <!-- Linguojantys kalėdiniai varpeliai -->
+                    <div class="bells-wrapper" aria-hidden="true">
+                        <svg width="64" height="54" viewBox="0 0 64 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M22 14 C16 14, 12 24, 10 34 L30 34 C28 24, 26 14, 22 14 Z" fill="#facc15" transform="rotate(-15 20 24)"/>
+                            <path d="M42 14 C38 14, 36 24, 34 34 L54 34 C52 24, 48 14, 42 14 Z" fill="#eab308" transform="rotate(15 44 24)"/>
+                            <!-- Kaspinėlis -->
+                            <circle cx="32" cy="14" r="5" fill="#ef4444"/>
+                            <path d="M32 14 L20 8 L24 18 Z M32 14 L44 8 L40 18 Z" fill="#dc2626"/>
+                            <circle cx="32" cy="14" r="2.5" fill="#fef08a"/>
+                        </svg>
+                    </div>
+
+                    <div class="greeting-content">
+                        <h2 class="back-heading">Šviesių Šv. Kalėdų!</h2>
+                        <div class="divider"></div>
+                        <p class="greeting-text">
+                            Tegul ši stebuklinga žiemos naktis pripildo Jūsų namus jaukumo, šilumos ir nuoširdaus juoko. 
+                            Linkime jaukių akimirkų su artimaisiais, išsipildžiusių svajonių ir laimingų, šviesių Naujųjų metų!
+                        </p>
+                        <p class="greeting-signature">Su šilčiausiais linkėjimais</p>
+                    </div>
+
+                    <!-- Mirganti kalėdinė žvakutė -->
+                    <div class="candle-box" aria-hidden="true">
+                        <div class="flame"></div>
+                        <div class="candle-body"></div>
+                    </div>
+
+                    <div class="back-actions">
+                        <button type="button" class="btn-festive" id="sparkleBtn">✨ Šventinis žibėjimas</button>
+                        <button type="button" class="btn-festive" id="flipBackBtn">↺ Grįžti į priekį</button>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- 5. ARTIMASIS SNAIGIŲ SLUOKSNIS (VIRŠ KORTELĖS) -->
+    <div class="snow-container snow-front" id="snowFront" aria-hidden="true"></div>
+
+    <!-- 6. ŽIEMOS PEIZAŽAS APAČIOJE SU JAUKIU NAMELIU IR DŪMAIS -->
+    <footer class="landscape" aria-hidden="true">
+        <div class="snow-hill-back"></div>
+        
+        <!-- Jaukus apsnigtas namelis -->
+        <div class="cozy-cabin">
+            <div class="smoke"></div>
+            <div class="smoke"></div>
+            <div class="smoke"></div>
+            <svg viewBox="0 0 100 85" xmlns="http://www.w3.org/2000/svg">
+                <!-- Kaminas -->
+                <rect x="65" y="12" width="12" height="22" fill="#475569"/>
+                <!-- Namelio sienos -->
+                <rect x="18" y="38" width="64" height="42" rx="2" fill="#451a03"/>
+                <!-- Snieguotas stogas -->
+                <polygon points="10,40 50,12 90,40" fill="#78350f"/>
+                <path d="M8 40 L50 10 L92 40" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                <!-- Šviečiantys langai -->
+                <rect class="cabin-window-glow" x="28" y="50" width="14" height="14" rx="2"/>
+                <rect class="cabin-window-glow" x="58" y="50" width="14" height="14" rx="2"/>
+                <!-- Durys -->
+                <rect x="44" y="54" width="12" height="26" rx="1" fill="#290f02"/>
+            </svg>
+        </div>
+
+        <div class="snow-hill-front"></div>
+    </footer>
+
+    <!-- ==========================================================================
+         MINIMALUS JAVASCRIPT (TIK SNAIGIŲ IŠDĖSTYMUI IR ATVIRUKO APVERTIMUI)
+         ========================================================================== -->
+    <script>
+        (function() {
+            const card = document.getElementById('christmasCard');
+            const flipBackBtn = document.getElementById('flipBackBtn');
+            const sparkleBtn = document.getElementById('sparkleBtn');
+            const flakes = ['❄', '❅', '❆', '•'];
+
+            // 1. Sukuriame snaiges dviem sluoksniams (visas judėjimas valdomas grynu CSS)
+            function populateSnow(containerId, count, minSize, maxSize, minDur, maxDur, opacity) {
+                const container = document.getElementById(containerId);
+                const fragment = document.createDocumentFragment();
+
+                for (let i = 0; i < count; i++) {
+                    const el = document.createElement('span');
+                    el.className = 'snowflake';
+                    el.textContent = flakes[i % flakes.length];
+                    el.style.left = (Math.random() * 100) + 'vw';
+                    el.style.fontSize = (minSize + Math.random() * (maxSize - minSize)) + 'px';
+                    el.style.opacity = (opacity * (0.6 + Math.random() * 0.4)).toFixed(2);
+                    el.style.animationDuration = `${(minDur + Math.random() * (maxDur - minDur)).toFixed(1)}s, ${(3 + Math.random() * 3).toFixed(1)}s`;
+                    el.style.animationDelay = `-${(Math.random() * 15).toFixed(1)}s`;
+                    fragment.appendChild(el);
+                }
+                container.appendChild(fragment);
+            }
+
+            populateSnow('snowBack', 38, 10, 18, 9, 16, 0.65);
+            populateSnow('snowFront', 18, 16, 26, 6, 11, 0.9);
+
+            // 2. Atviruko apvertimas paspaudus
+            card.addEventListener('click', (e) => {
+                if (e.target.closest('button')) return;
+                card.classList.toggle('is-flipped');
+            });
+
+            // 3. Galinės pusės mygtukai
+            flipBackBtn.addEventListener('click', () => card.classList.remove('is-flipped'));
+            sparkleBtn.addEventListener('click', () => card.classList.toggle('magic-glow'));
+        })();
+    </script>
+</body>
+</html>
