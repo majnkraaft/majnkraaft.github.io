@@ -1,0 +1,132 @@
+:root{
+  --sky1:#050a24;--sky2:#14275c;--sky3:#2b3f86;
+  --ink:#fff;--gold:#ffd86b;--red:#d62839;--green:#1f8a4c;--green2:#14663a;
+  --paper:#fff8ec;--paper-ink:#4a1d24;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root{--sky1:#03061a;--sky2:#0f1d49;--sky3:#22346f}}
+*,*::before,*::after{box-sizing:border-box}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0;height:100%;overflow:hidden;color:var(--ink);
+  font-family:"Georgia","Times New Roman",serif;
+  background:linear-gradient(180deg,var(--sky1),var(--sky2) 55%,var(--sky3));
+  display:grid;place-items:center;position:relative;
+}
+
+/* ---------- dangus ---------- */
+.stars,.stars::after{position:absolute;inset:0;pointer-events:none;
+  background-image:
+   radial-gradient(2px 2px at 10% 20%,#fff,transparent),radial-gradient(1.5px 1.5px at 25% 8%,#fff,transparent),
+   radial-gradient(2px 2px at 40% 30%,#fff,transparent),radial-gradient(1.5px 1.5px at 55% 12%,#fff,transparent),
+   radial-gradient(2px 2px at 70% 25%,#fff,transparent),radial-gradient(1.5px 1.5px at 85% 10%,#fff,transparent),
+   radial-gradient(2px 2px at 92% 35%,#fff,transparent),radial-gradient(1.5px 1.5px at 6% 45%,#fff,transparent),
+   radial-gradient(2px 2px at 62% 48%,#fff,transparent),radial-gradient(1.5px 1.5px at 33% 52%,#fff,transparent);
+  animation:twinkle 3s ease-in-out infinite alternate}
+.stars::after{content:"";transform:translate(37px,23px) scale(1.2);animation-duration:4.5s;animation-direction:alternate-reverse}
+@keyframes twinkle{from{opacity:.25}to{opacity:1}}
+
+.aurora{position:absolute;width:70vmax;height:26vmax;border-radius:50%;filter:blur(60px);opacity:.35;pointer-events:none;
+  background:linear-gradient(90deg,#3dffb0,#5aa9ff,#c07bff);top:-8vmax;left:-10vmax;animation:aur 14s ease-in-out infinite alternate}
+.aurora.b{left:auto;right:-15vmax;top:2vmax;background:linear-gradient(90deg,#ff7be0,#6bffd8);animation-duration:19s;animation-direction:alternate-reverse}
+@keyframes aur{to{transform:translate(12vmax,5vmax) rotate(8deg);opacity:.2}}
+
+.moon{position:absolute;top:9%;right:8%;width:clamp(46px,9vmin,84px);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#fffbe8,#f3e7b5 60%,#d9c98a);
+  box-shadow:0 0 40px 10px rgba(255,244,190,.35);animation:glow 5s ease-in-out infinite alternate}
+@keyframes glow{to{box-shadow:0 0 70px 22px rgba(255,244,190,.5)}}
+
+.sleigh{position:absolute;top:13%;left:0;font-size:clamp(1.6rem,5vmin,2.6rem);white-space:nowrap;pointer-events:none;
+  animation:fly 20s linear infinite;filter:drop-shadow(0 0 8px rgba(255,220,120,.7))}
+.sleigh::after{content:"✨";margin-left:.2em;opacity:.8;animation:twinkle .6s infinite alternate}
+@keyframes fly{
+  0%{transform:translate(110vw,0) rotate(-4deg)}
+  50%{transform:translate(45vw,-26px) rotate(3deg)}
+  100%{transform:translate(-35vw,8px) rotate(-4deg)}}
+
+/* ---------- girlianda ---------- */
+.lights{position:absolute;top:0;left:0;right:0;height:46px;margin:0;padding:0 2%;list-style:none;display:flex;justify-content:space-between;z-index:4;
+  padding-top:calc(env(safe-area-inset-top,0px));pointer-events:none}
+.lights::before{content:"";position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 4px);height:2px;background:#0b1233;box-shadow:0 8px 0 -1px transparent}
+.lights li{position:relative;margin-top:10px;width:12px;height:18px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;
+  color:var(--c,#ff4d5e);background:currentColor;box-shadow:0 0 12px 4px currentColor;animation:blink 1.6s ease-in-out infinite;
+  transform-origin:top center}
+.lights li:nth-child(odd){margin-top:18px}
+.lights li:nth-child(4n+1){--c:#ff4d5e}.lights li:nth-child(4n+2){--c:#ffd86b;animation-delay:.4s}
+.lights li:nth-child(4n+3){--c:#4dd2ff;animation-delay:.8s}.lights li:nth-child(4n){--c:#66ff99;animation-delay:1.2s}
+@keyframes blink{0%,100%{opacity:1;filter:brightness(1.3)}50%{opacity:.25;filter:brightness(.7)}}
+
+/* ---------- kalvos ir eglės ---------- */
+.ground{position:absolute;left:-5%;right:-5%;bottom:0;height:18%;z-index:1;
+  background:radial-gradient(120% 100% at 30% 100%,#f4f8ff 60%,transparent 61%),radial-gradient(120% 100% at 80% 110%,#dce7fb 60%,transparent 61%)}
+.pines{position:absolute;left:0;right:0;bottom:12%;display:flex;justify-content:space-between;padding:0 3%;z-index:1;font-size:clamp(2rem,9vmin,4.5rem);pointer-events:none}
+.pines span{display:inline-block;transform-origin:bottom center;animation:sway 4s ease-in-out infinite alternate}
+.pines span:nth-child(even){animation-delay:-2s;font-size:.8em}
+@keyframes sway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+.snowman{position:absolute;left:50%;bottom:3%;font-size:2.4rem;z-index:1;animation:hop 2.4s ease-in-out infinite;translate:-50% 0;display:none}
+@media (min-width:700px){.snowman{display:block;left:18%}}
+@keyframes hop{50%{transform:translateY(-12px) rotate(4deg)}}
+
+/* ---------- sniegas ---------- */
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:8}
+.snow i{position:absolute;top:-8vh;left:calc(var(--l)*1%);font-size:calc(var(--s)*1px);color:#fff;opacity:.85;text-shadow:0 0 6px rgba(255,255,255,.8);
+  animation:fall calc(var(--t)*1s) linear calc(var(--d)*1s) infinite,drift calc(var(--t)*.35s) ease-in-out calc(var(--d)*1s) infinite alternate}
+.snow i::before{content:"❄"}
+.snow i:nth-child(3n)::before{content:"❅"}.snow i:nth-child(5n)::before{content:"❆"}.snow i:nth-child(7n)::before{content:"•"}
+@keyframes fall{from{transform:translateY(-8vh) rotate(0)}to{transform:translateY(115vh) rotate(360deg)}}
+@keyframes drift{from{translate:0 0}to{translate:calc(var(--w)*1px) 0}}
+
+/* ---------- apverčiama kortelė ---------- */
+.sr{position:absolute;opacity:0;width:1px;height:1px}
+.card{position:relative;z-index:3;display:block;cursor:pointer;width:min(86vw,360px);height:min(74vh,520px);perspective:1400px;
+  animation:float 5s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+@keyframes float{50%{transform:translateY(-10px)}}
+.inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,1.3,.5,1)}
+#f:checked ~ .card .inner{transform:rotateY(180deg)}
+#f:focus-visible ~ .card{outline:3px solid var(--gold);outline-offset:8px;border-radius:22px}
+.face{position:absolute;inset:0;border-radius:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;
+  box-shadow:0 20px 50px rgba(0,0,0,.5),0 0 0 4px var(--gold),0 0 30px rgba(255,216,107,.35)}
+.front{background:linear-gradient(180deg,#8b1624,#c1273a 70%,#8b1624);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:22px 16px 18px;text-align:center}
+.front::before{content:"";position:absolute;inset:8px;border:2px dashed rgba(255,216,107,.6);border-radius:14px;pointer-events:none}
+.back{transform:rotateY(180deg);background:var(--paper);color:var(--paper-ink);padding:26px 22px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.back::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(135deg,var(--red) 0 14px,var(--paper) 14px 28px) top/100% 10px no-repeat,
+             repeating-linear-gradient(135deg,var(--green) 0 14px,var(--paper) 14px 28px) bottom/100% 10px no-repeat}
+
+h1{margin:0;font-size:clamp(1.6rem,7vw,2.3rem);line-height:1.1;color:var(--gold);text-shadow:0 2px 0 #6b0f1b,0 0 18px rgba(255,216,107,.6);animation:pulse 2.5s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.05)}}
+.hint{font-size:.85rem;color:#ffe9e9;letter-spacing:.08em;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(6px);opacity:.6}}
+
+/* eglutė */
+.tree{position:relative;width:150px;height:200px;flex:none}
+.tree .t{position:absolute;left:50%;translate:-50% 0;background:linear-gradient(180deg,#2bb866,var(--green2));clip-path:polygon(50% 0,100% 100%,0 100%);animation:rock 3.5s ease-in-out infinite alternate;transform-origin:bottom}
+.t1{top:16px;width:70px;height:60px}.t2{top:50px;width:106px;height:70px}.t3{top:92px;width:146px;height:84px}
+.trunk{position:absolute;left:50%;translate:-50% 0;bottom:0;width:22px;height:26px;background:#6b3a1e;border-radius:3px}
+.star{position:absolute;top:-4px;left:50%;translate:-50% 0;width:34px;height:34px;background:var(--gold);
+  clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+  filter:drop-shadow(0 0 10px #ffe58a);animation:spin 6s linear infinite}
+@keyframes spin{50%{transform:rotateY(180deg) scale(1.15)}to{transform:rotateY(360deg)}}
+@keyframes rock{to{transform:rotate(1.2deg)}}
+.b{position:absolute;width:12px;height:12px;border-radius:50%;color:var(--c);background:radial-gradient(circle at 30% 30%,#fff,currentColor 55%);box-shadow:0 0 10px currentColor;animation:blink 1.4s ease-in-out infinite}
+.b:nth-of-type(1){left:66px;top:62px;--c:#ff4d5e}.b:nth-of-type(2){left:48px;top:104px;--c:#ffd86b;animation-delay:.3s}
+.b:nth-of-type(3){left:88px;top:112px;--c:#4dd2ff;animation-delay:.6s}.b:nth-of-type(4){left:30px;top:150px;--c:#ff9ad5;animation-delay:.9s}
+.b:nth-of-type(5){left:70px;top:146px;--c:#fff;animation-delay:.2s}.b:nth-of-type(6){left:108px;top:152px;--c:#ffd86b;animation-delay:.5s}
+
+.gifts{font-size:2rem;letter-spacing:.2em;display:flex;gap:10px}
+.gifts span{display:inline-block;animation:bounce 1.8s ease-in-out infinite}
+.gifts span:nth-child(2){animation-delay:.25s}.gifts span:nth-child(3){animation-delay:.5s}
+@keyframes bounce{40%{transform:translateY(-10px) rotate(-6deg)}60%{transform:translateY(0)}}
+
+/* nugarėlė */
+.back h2{margin:0;font-size:1.7rem;color:var(--red);font-style:italic}
+.back p{margin:0;font-size:1.02rem;line-height:1.55}
+.wreath{font-size:2.6rem;display:inline-block;animation:ring 2.2s ease-in-out infinite;transform-origin:top center}
+@keyframes ring{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
+.sign{font-size:.95rem;font-style:italic;color:var(--green2)}
+.hearts span{display:inline-block;animation:beat 1.2s ease-in-out infinite}
+.hearts span:nth-child(2){animation-delay:.2s}.hearts span:nth-child(3){animation-delay:.4s}
+@keyframes beat{50%{transform:scale(1.35)}}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:30s!important;transition-duration:.01s!important}}
